@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-2c7831bb44f98c1391d6a4ffda0e1fd302503391ca806e7fcc7b9b87197aec26.js"></script>
+
+
+  <title>Pure CSS Cake 100x50 Game 🎂🎉</title>
+
+    <link rel="canonical" href="https://codepen.io/jh3y/pen/XWrEmQG">
+  
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+
+  
+  
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --active: 1;
+  --gameTime: $gameTime;
+  --bg: #fff;
+  --body: #65c6bb;
+  --primaryText: #111;
+  --secondaryText: #888;
+}
+body {
+  align-items: center;
+  background: var(--body);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.game {
+  height: 50px;
+  position: absolute;
+  width: 100px;
+}
+.game__header {
+  font-size: 1rem;
+  text-transform: uppercase;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: 50px;
+  width: 100px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--primaryText);
+  background: var(--bg);
+  transform: translate(0, 0);
+  transition: transform 0.25s ease 0s;
+  z-index: 2;
+}
+.game__start {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+  z-index: 3;
+}
+.game__container {
+  background: var(--bg);
+  height: 50px;
+  width: 100px;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  transition: box-shadow 0.25s ease 0s, transform 0.25s ease 0s;
+  box-shadow: 4px 4px 2px 0px #444;
+}
+.game__container .game__start:checked ~ .game__over {
+  transform: translate(0, 0);
+  z-index: 3;
+}
+.game__container .game__start:checked ~ .game__header {
+  transform: translate(0, -100%);
+}
+.game__container:hover {
+  box-shadow: 0 0 0 0 #444;
+}
+.game__container:hover .game__start:checked ~ .game__winning {
+  -webkit-animation: arrive 5s calc(var(--delay) * 1s) forwards;
+          animation: arrive 5s calc(var(--delay) * 1s) forwards;
+}
+.game__container:hover .game__start:checked ~ .game__over {
+  transform: translate(0, -100%);
+}
+.game__container:hover .game__start:checked ~ .game {
+  --active: 0;
+  cursor: crosshair;
+  z-index: 3;
+}
+.game__container:hover .game__start:checked ~ .game .win {
+  -webkit-animation: arrive 5s calc(var(--delay) * 1s) forwards;
+          animation: arrive 5s calc(var(--delay) * 1s) forwards;
+}
+.game__container:hover .game__start:checked ~ .game .cake {
+  -webkit-animation: pulse 4s calc((var(--delay) + 5) * 1s) infinite linear;
+          animation: pulse 4s calc((var(--delay) + 5) * 1s) infinite linear;
+}
+.game__container:hover .game__start:checked ~ .game .sprinkle {
+  -webkit-animation: travel calc(var(--speed) * 1s) calc(var(--delay) * 1s) linear forwards;
+          animation: travel calc(var(--speed) * 1s) calc(var(--delay) * 1s) linear forwards;
+}
+.game__container:hover .game__start:checked ~ .game .sprinkle:hover {
+  -webkit-animation: none;
+          animation: none;
+  background: var(--bg);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 50px;
+  width: 100px;
+  transform: translate(0, 0);
+  z-index: 3;
+}
+.game__container:hover .game__start:checked ~ .game .sprinkle:hover .sprinkle__shape {
+  visibility: hidden;
+}
+.game__container:hover .game__start:checked ~ .game .sprinkle:hover ~ .game__over--internal {
+  background: var(--bg);
+  display: flex;
+  z-index: 5;
+  transform: translate(0, 0);
+}
+.game__over--internal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(0, 100%);
+  transition: transform 0.25s ease 0s;
+}
+.game__over--internal:hover {
+  display: flex;
+  background: var(--bg);
+  transform: translate(0, 0);
+  z-index: 5;
+}
+label,
+input {
+  cursor: pointer;
+}
+.cheat-box {
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+}
+#cheat {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+}
+#cheat:checked ~ form {
+  transform: scale(2.5);
+}
+.game__over {
+  background: var(--bg);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 100%;
+  height: 50px;
+  width: 100px;
+  line-height: 50px;
+  left: 0;
+  text-align: center;
+  transition: transform 0.25s ease 0s;
+  transform: translate(0, -100%);
+}
+.board {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--bg);
+  transition: transform 0.25s ease 0s;
+  transform: translate(0, calc(var(--active) * 100%));
+}
+[type='reset'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 50px;
+  width: 100px;
+  opacity: 0;
+  cursor: pointer;
+}
+.sub-text {
+  font-size: 0.6rem;
+  white-space: nowrap;
+  color: var(--secondaryText);
+  text-transform: uppercase;
+}
+/**
+  * Dots that need to be avoided, infinite animation for debugging
+  */
+.sprinkle {
+  height: calc(var(--size) * 1px);
+  width: calc(var(--size) * 1px);
+  position: absolute;
+  top: calc(var(--top) * 1px);
+  left: calc((var(--size) * 1px) + 100%);
+}
+.sprinkle__shape {
+  background: var(--color);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  width: 100%;
+  border-radius: calc(var(--radius) * 1%);
+  transform: translate(-50%, -50%) rotate(calc(var(--rotation) * 1deg));
+}
+.win {
+  height: 50px;
+  width: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(100%, 0);
+}
+.game__winning {
+  height: 2.5rem;
+  width: 2.5rem;
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -1.25rem;
+  margin-top: -1.25rem;
+  cursor: pointer;
+  transform: translate(150px, 0);
+  z-index: 5;
+}
+.game__winning:checked ~ .game__won {
+  display: block;
+}
+.game__won {
+  background: #ffa500;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  font-size: 2.2rem;
+  text-align: center;
+  display: none;
+  -webkit-animation: party 0.8s infinite linear;
+          animation: party 0.8s infinite linear;
+}
+.game__won .cake {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/**
+  * Thought this was quite cool. Can increment a counter via keyframes.
+  * Quite some possibilities with this. You could tell someone how far
+  * they got etc. maybe?
+  */
+@-webkit-keyframes travel {
+  to {
+    transform: translate(calc((var(--size) + 150) * -1px), 0);
+  }
+}
+@keyframes travel {
+  to {
+    transform: translate(calc((var(--size) + 150) * -1px), 0);
+  }
+}
+@-webkit-keyframes arrive {
+  to {
+    transform: translate(0, 0);
+  }
+}
+@keyframes arrive {
+  to {
+    transform: translate(0, 0);
+  }
+}
+@-webkit-keyframes pulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+@-webkit-keyframes party {
+  0% {
+    background: #8585ff;
+  }
+  30% {
+    background: #ff85c2;
+  }
+  55% {
+    background: #85ffc2;
+  }
+  80% {
+    background: #ffff85;
+  }
+}
+@keyframes party {
+  0% {
+    background: #8585ff;
+  }
+  30% {
+    background: #ff85c2;
+  }
+  55% {
+    background: #85ffc2;
+  }
+  80% {
+    background: #ffff85;
+  }
+}
+</style>
+  
+  
+</head>
+
+<body translate="no">
+  <input type="checkbox" id="cheat"/>
+<div class="cheat-box">
+  <label for="cheat">Zoom (Cheat 🐵)</label>
+</div>
+<form class="game__container">
+  <input class="game__start" type="checkbox"/>
+  <input class="game__winning" type="checkbox" style="--delay: 15.5;"/>
+  <div class="game__header">
+    <div class="game__header-content">
+      <div class="game__title">Cake 😋</div>
+      <div class="game__sub-title sub-text">Click to start</div>
+    </div>
+  </div>
+  <div class="game">
+    <div class="board">
+      <div class="sprinkle" style="--speed: 5; --delay: 2.5; --top: 11; --size: 6">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 26; --radius: 42"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 0.5; --top: 2; --size: 5">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 14; --radius: 50"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 9.5; --top: 16; --size: 6">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 112; --radius: 49"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 6.5; --top: 7; --size: 6">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 325; --radius: 60"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 10.5; --top: 23; --size: 13">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 221; --radius: 2"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 6.5; --top: 1; --size: 12">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 127; --radius: 11"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 10.5; --top: 34; --size: 10">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 92; --radius: 86"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 11.5; --top: 24; --size: 14">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 296; --radius: 97"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 9.5; --top: 37; --size: 4">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 285; --radius: 41"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 5.5; --top: 4; --size: 13">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 101; --radius: 37"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 9.5; --top: 23; --size: 5">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 266; --radius: 35"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 11.5; --top: 5; --size: 12">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 105; --radius: 31"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 11.5; --top: 35; --size: 9">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 180; --radius: 23"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 11.5; --top: 25; --size: 4">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 217; --radius: 98"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 10.5; --top: 29; --size: 10">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 339; --radius: 7"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 6.5; --top: 1; --size: 10">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 27; --radius: 34"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 1.5; --top: 24; --size: 14">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 94; --radius: 33"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 11.5; --top: 16; --size: 5">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 338; --radius: 45"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 2.5; --top: 30; --size: 6">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 196; --radius: 88"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 8.5; --top: 29; --size: 10">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 136; --radius: 22"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 8.5; --top: 16; --size: 12">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 181; --radius: 31"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 5.5; --top: 1; --size: 11">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 104; --radius: 39"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 4.5; --top: 3; --size: 13">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 304; --radius: 49"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 3.5; --top: 23; --size: 11">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 292; --radius: 45"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 2.5; --top: 32; --size: 9">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 180; --radius: 49"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 9.5; --top: 12; --size: 13">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 125; --radius: 15"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 10.5; --top: 26; --size: 7">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 326; --radius: 52"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 3.5; --top: 6; --size: 10">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 102; --radius: 19"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 8.5; --top: 6; --size: 13">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 132; --radius: 77"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 5.5; --top: 33; --size: 7">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 330; --radius: 35"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 3.5; --top: 26; --size: 12">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 317; --radius: 95"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 5.5; --top: 35; --size: 7">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 332; --radius: 85"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 3.5; --top: 23; --size: 7">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 235; --radius: 42"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 8.5; --top: 30; --size: 13">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 257; --radius: 17"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 5.5; --top: 24; --size: 8">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 335; --radius: 36"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 10.5; --top: 0; --size: 11">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 113; --radius: 67"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 4.5; --top: 15; --size: 11">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 339; --radius: 53"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 6; --delay: 3.5; --top: 19; --size: 6">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 312; --radius: 24"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 7.5; --top: 7; --size: 7">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 213; --radius: 19"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 4.5; --top: 22; --size: 11">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 290; --radius: 61"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 5.5; --top: 35; --size: 6">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 44; --radius: 50"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 10.5; --top: 25; --size: 14">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 199; --radius: 2"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 3.5; --top: 31; --size: 7">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 104; --radius: 16"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 5.5; --top: 32; --size: 8">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 207; --radius: 48"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 7.5; --top: 1; --size: 9">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 27; --radius: 34"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 7.5; --top: 4; --size: 11">
+        <div class="sprinkle__shape" style="--color: #6698ff; --rotation: 159; --radius: 49"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 5; --delay: 6.5; --top: 30; --size: 7">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 278; --radius: 54"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 4; --delay: 4.5; --top: 0; --size: 14">
+        <div class="sprinkle__shape" style="--color: #ffb366; --rotation: 291; --radius: 90"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 3; --delay: 6.5; --top: 21; --size: 5">
+        <div class="sprinkle__shape" style="--color: #ff6698; --rotation: 307; --radius: 15"></div>
+      </div>
+      <div class="sprinkle" style="--speed: 7; --delay: 3.5; --top: 19; --size: 12">
+        <div class="sprinkle__shape" style="--color: #98ff66; --rotation: 86; --radius: 37"></div>
+      </div>
+      <div class="game__over--internal">
+        <div class="game__no-cake sub-text">No cake for you!<br>Click to restart</div>
+        <input type="reset" value="Restart"/>
+      </div>
+      <div class="win" style="--delay: 15.5;">
+        <div class="cake">🎂</div>
+      </div>
+    </div>
+  </div>
+  <div class="game__over sub-text">Hover to restart</div>
+  <div class="game__won">
+    <div class="cake">🎂</div>
+    <input type="reset"/>
+  </div>
+</form>
+  
+  
+</body>
+
+</html>
